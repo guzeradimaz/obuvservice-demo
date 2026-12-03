@@ -1,0 +1,5 @@
+hero.jpg — CC BY-SA 3.0, Jorge Royan — https://commons.wikimedia.org/wiki/File:Capri_-_7224.jpg (resized)
+og.jpg — CC BY-SA 3.0, Jorge Royan — https://commons.wikimedia.org/wiki/File:Capri_-_7224.jpg (cropped)
+workshop.jpg — CC BY-SA 4.0, Petar Milošević — https://commons.wikimedia.org/wiki/File:Cobbler_repairing_shoes_in_old_workshop_(Bazaar_in_Bitola,_Macedonia,_2025).jpg (resized)
+worn.jpg — CC BY-SA 3.0, LucidN21 — https://commons.wikimedia.org/wiki/File:Worn_Shoes.jpg (resized)
+*.svg — иллюстрации нарисованы для демо (Дмитрий Гузерчук), не фото реальных работ мастерской

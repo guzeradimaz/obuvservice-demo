@@ -1,0 +1,61 @@
+{
+  "_comment": "Единственный источник цен для бота, сайта и эмуляторов. ВСЕ цены и сроки ПРИМЕРНЫЕ (демо), заменить на реальный прайс мастерской. Копия: bot/prices.json (тест проверяет, что файлы совпадают).",
+  "currency": "BYN",
+  "note": "Цены и сроки примерные. Точную цену мастер назовёт по фото или при приёмке.",
+  "shoe_types": [
+    {"id": "shoes", "title": "Туфли", "emoji": "👠"},
+    {"id": "boots", "title": "Ботинки", "emoji": "🥾"},
+    {"id": "sneakers", "title": "Кроссовки", "emoji": "👟"},
+    {"id": "high_boots", "title": "Сапоги", "emoji": "👢"},
+    {"id": "bag", "title": "Сумка / кожгалантерея", "emoji": "👜"}
+  ],
+  "problems": [
+    {"id": "tips", "title": "Набойки"},
+    {"id": "guard", "title": "Профилактика подошвы"},
+    {"id": "sole", "title": "Замена подошвы"},
+    {"id": "zipper", "title": "Молния"},
+    {"id": "stretch", "title": "Растяжка"},
+    {"id": "paint", "title": "Перекраска"},
+    {"id": "stitch", "title": "Прошивка"},
+    {"id": "heel", "title": "Ремонт каблука"},
+    {"id": "other", "title": "Другое"}
+  ],
+  "categories": [
+    {"id": "heels", "title": "Каблуки и набойки"},
+    {"id": "soles", "title": "Подошва"},
+    {"id": "zips", "title": "Молнии"},
+    {"id": "fit", "title": "Растяжка и посадка"},
+    {"id": "color", "title": "Покраска и уход"},
+    {"id": "sewing", "title": "Прошивка и мелкий ремонт"},
+    {"id": "bags", "title": "Сумки и кожгалантерея"},
+    {"id": "custom", "title": "Пошив"}
+  ],
+  "items": [
+    {"id": "tips_women", "cat": "heels", "name": "Замена набоек на женском каблуке", "problem": "tips", "types": ["shoes", "boots", "high_boots"], "min": 10, "max": 15, "term": "15-20 минут, при вас"},
+    {"id": "tips_metal", "cat": "heels", "name": "Набойки металлокерамика (тихие, износостойкие)", "problem": "tips", "types": ["shoes", "boots", "high_boots"], "min": 18, "max": 25, "term": "20-30 минут"},
+    {"id": "tips_men", "cat": "heels", "name": "Замена набоек на мужской обуви", "problem": "tips", "types": ["shoes", "boots"], "min": 20, "max": 30, "term": "30-40 минут"},
+    {"id": "heel_fix", "cat": "heels", "name": "Закрепить или вклеить каблук", "problem": "heel", "types": ["shoes", "boots", "high_boots"], "min": 15, "max": 25, "term": "1 день"},
+    {"id": "heel_wrap", "cat": "heels", "name": "Обтяжка каблука кожей", "problem": "heel", "types": ["shoes", "boots", "high_boots"], "min": 25, "max": 40, "term": "1-2 дня"},
+    {"id": "heel_new", "cat": "heels", "name": "Замена каблука", "problem": "heel", "types": ["shoes", "boots", "high_boots"], "min": 45, "max": 80, "term": "2-3 дня"},
+    {"id": "guard", "cat": "soles", "name": "Профилактика подошвы (резина)", "problem": "guard", "types": ["shoes", "boots", "high_boots"], "min": 30, "max": 45, "term": "1 день"},
+    {"id": "guard_sneak", "cat": "soles", "name": "Профилактика на кроссовки", "problem": "guard", "types": ["sneakers"], "min": 25, "max": 35, "term": "1 день"},
+    {"id": "sole_glue", "cat": "soles", "name": "Подклейка подошвы", "problem": "sole", "types": ["shoes", "boots", "high_boots", "sneakers"], "min": 15, "max": 30, "term": "1 день"},
+    {"id": "sole_new", "cat": "soles", "name": "Замена подошвы", "problem": "sole", "types": ["shoes", "boots", "high_boots"], "min": 70, "max": 110, "term": "3-5 дней"},
+    {"id": "sole_sneak", "cat": "soles", "name": "Замена подошвы на кроссовках", "problem": "sole", "types": ["sneakers"], "min": 60, "max": 90, "term": "3-5 дней"},
+    {"id": "zip_boots", "cat": "zips", "name": "Замена молнии на ботинках", "problem": "zipper", "types": ["boots"], "min": 30, "max": 45, "term": "1-2 дня"},
+    {"id": "zip_high", "cat": "zips", "name": "Замена молнии на сапогах", "problem": "zipper", "types": ["high_boots"], "min": 40, "max": 60, "term": "1-2 дня"},
+    {"id": "zip_slider", "cat": "zips", "name": "Замена бегунка", "problem": "zipper", "types": ["boots", "high_boots", "bag"], "min": 10, "max": 15, "term": "30 минут"},
+    {"id": "stretch", "cat": "fit", "name": "Растяжка по ширине или в подъёме", "problem": "stretch", "types": ["shoes", "boots", "sneakers"], "min": 15, "max": 25, "term": "1 день"},
+    {"id": "stretch_shaft", "cat": "fit", "name": "Растяжка голенища", "problem": "stretch", "types": ["high_boots"], "min": 25, "max": 35, "term": "1 день"},
+    {"id": "paint_leather", "cat": "color", "name": "Покраска гладкой кожи", "problem": "paint", "types": ["shoes", "boots", "high_boots"], "min": 30, "max": 50, "term": "2-3 дня"},
+    {"id": "paint_suede", "cat": "color", "name": "Восстановление цвета замши", "problem": "paint", "types": ["shoes", "boots", "high_boots"], "min": 25, "max": 40, "term": "2 дня"},
+    {"id": "sneak_refresh", "cat": "color", "name": "Чистка и подкраска кроссовок", "problem": "paint", "types": ["sneakers"], "min": 30, "max": 45, "term": "2 дня"},
+    {"id": "stitch", "cat": "sewing", "name": "Прошивка подошвы или шва", "problem": "stitch", "types": ["shoes", "boots", "high_boots", "sneakers"], "min": 15, "max": 30, "term": "1 день"},
+    {"id": "heel_counter", "cat": "sewing", "name": "Ремонт задника, заплатка", "problem": "stitch", "types": ["shoes", "boots", "high_boots", "sneakers"], "min": 20, "max": 35, "term": "1-2 дня"},
+    {"id": "bag_zip", "cat": "bags", "name": "Замена молнии на сумке", "problem": "zipper", "types": ["bag"], "min": 30, "max": 50, "term": "2 дня"},
+    {"id": "bag_handles", "cat": "bags", "name": "Ремонт ручек сумки", "problem": "stitch", "types": ["bag"], "min": 25, "max": 45, "term": "2 дня"},
+    {"id": "bag_paint", "cat": "bags", "name": "Покраска сумки", "problem": "paint", "types": ["bag"], "min": 50, "max": 90, "term": "3-4 дня"},
+    {"id": "bag_hw", "cat": "bags", "name": "Замена фурнитуры (кнопки, карабины)", "problem": "other", "types": ["bag"], "min": 10, "max": 20, "term": "1 день"},
+    {"id": "custom", "cat": "custom", "name": "Пошив обуви по мерке", "problem": "other", "types": [], "min": 250, "max": null, "term": "по договорённости"}
+  ]
+}

@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ОбувьСервис - ремонт и пошив обуви в центре Минска (демо-концепт)</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="ОбувьСервис, Минск, ул. Берестянская 4: ремонт и пошив обуви. Прайс с поиском, оценка ремонта по фото в Telegram. Демо-концепт сайта.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ОбувьСервис - ремонт и пошив обуви в центре Минска">
+<meta property="og:description" content="Демо: сайт с прайсом и оценкой ремонта по фото в Telegram для мастерской ОбувьСервис.">
+<meta property="og:image" content="https://guzerchuk.site/demo/obuvservice/img/og.jpg">
+<meta property="og:url" content="https://guzerchuk.site/demo/obuvservice/site/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16120F">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23D98A3D'/%3E%3Ctext x='32' y='42' font-size='26' font-weight='700' text-anchor='middle' fill='%231C130B' font-family='Georgia'%3E%D0%9E%D0%A1%3C/text%3E%3C/svg%3E">
+<script>
+  // Имя Telegram-бота (без @). Поменять здесь - все кнопки «Оценить по фото в Telegram» обновятся.
+  const BOT_USERNAME = "BOT_USERNAME";
+</script>
+<style>
+:root{--r:16px;--gut:16px;--maxw:1120px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 16px/1.5 var(--font);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3{font-family:var(--font-head);font-weight:600;letter-spacing:-.01em;line-height:1.1}
+h2{font-size:clamp(28px,6vw,42px);margin-bottom:8px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.lead{color:var(--text2);font-size:16px}
+section{padding:44px 0;border-top:1px solid var(--line)}
+
+.btn{display:inline-flex;width:auto;padding:0 22px;white-space:nowrap;border-radius:14px;transition:background .15s,border-color .15s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:hover{background:var(--accent-2)}
+.btn.ghost{background:var(--surface);border:1px solid var(--line);color:var(--text)}
+.btn.ghost:hover{border-color:var(--accent);background:var(--surface)}
+.btn.sm{height:40px;padding:0 16px;font-size:14px;border-radius:12px}
+
+header{position:sticky;top:0;z-index:20;background:rgba(22,18,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{display:flex;align-items:baseline;gap:8px;text-decoration:none;min-width:0}
+.logo b{font:700 22px/1 var(--font-head)}
+.logo span{font-size:12px;color:var(--muted);white-space:nowrap}
+nav{display:none;gap:24px;font-size:14px;color:var(--text2)}
+nav a{text-decoration:none}
+nav a:hover{color:var(--accent)}
+
+/* hero */
+.hero{padding:24px 0 40px;border-top:0}
+.hero-grid{display:grid;gap:24px}
+.hero h1{font-size:clamp(34px,9vw,60px)}
+.hero h1 em{font-style:normal;color:var(--accent);display:block}
+.hero .lead{margin:14px 0 18px;max-width:520px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--text2);text-decoration:none}
+.chip b{color:var(--text)}
+.chip .st{color:var(--accent)}
+.cta{display:grid;gap:10px}
+.hero-photo{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:var(--surface)}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.ticket{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(32,26,22,.94);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.ticket .ic{width:40px;height:40px;border-radius:12px;background:var(--surface2);display:grid;place-items:center;font-size:20px;flex:none}
+.ticket b{display:block;font-size:14px}
+.ticket small{color:var(--muted);font-size:12.5px}
+
+/* steps */
+.steps{display:grid;gap:10px;margin-top:18px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:center;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.steps li::before{content:counter(s);flex:none;width:34px;height:34px;border-radius:10px;background:var(--surface2);color:var(--accent);display:grid;place-items:center;font:700 16px/1 var(--font-head)}
+.steps b{display:block}
+.steps span{color:var(--text2);font-size:14px}
+
+/* prices */
+.price-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px}
+.badge{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:999px;background:var(--surface2);color:var(--accent);font-size:12px;font-weight:700}
+.search{position:relative;margin-top:16px}
+.search input{width:100%;height:var(--btn-h);border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:500 16px/1 var(--font);padding:0 16px 0 44px;outline:0}
+.search input:focus{border-color:var(--accent)}
+.search svg{position:absolute;left:14px;top:50%;width:20px;height:20px;margin-top:-10px;color:var(--muted)}
+.cats{display:flex;gap:8px;overflow-x:auto;margin:12px calc(var(--gut) * -1) 0;padding:0 var(--gut) 4px;scrollbar-width:none}
+.cats button{flex:none;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text2);font:600 13px/1 var(--font);cursor:pointer}
+.cats button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.prices{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.prices .cat{padding:12px 16px 8px;font:700 12px/1 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--surface2)}
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 16px;border-top:1px solid var(--line)}
+.row b{font-weight:600;font-size:15px}
+.row small{grid-column:1;color:var(--muted);font-size:13px}
+.row .p{grid-row:1/3;grid-column:2;align-self:center;font:600 18px/1 var(--font-head);white-space:nowrap}
+.row mark{background:rgba(217,138,61,.28);color:inherit;border-radius:3px}
+.empty{padding:20px 16px;color:var(--text2);font-size:14px}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.after-prices{margin-top:14px}
+
+/* before/after */
+.ba-grid{display:grid;gap:12px;margin-top:18px}
+.ba figure{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.cmp{position:relative;aspect-ratio:4/3;overflow:hidden;user-select:none;touch-action:pan-y;--p:50%}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .b{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cmp .ln{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.cmp .kn{position:absolute;top:50%;left:var(--p);width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;pointer-events:none}
+.cmp .kn svg{width:18px;height:18px}
+.cmp .l{position:absolute;bottom:8px;padding:4px 7px;border-radius:7px;font:700 10.5px/1 var(--font);letter-spacing:.06em;pointer-events:none;color:#fff}
+.cmp .lb{left:8px;background:rgba(10,8,6,.72)}
+.cmp .la{right:8px;background:var(--accent);color:var(--accent-ink)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba figcaption{padding:12px 14px;display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.ba figcaption span{color:var(--muted);white-space:nowrap}
+
+/* ratings */
+.rate-grid{display:grid;gap:10px;margin-top:18px}
+.rate{display:flex;align-items:center;gap:14px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);text-decoration:none}
+.rate .num{font:700 40px/1 var(--font-head);color:var(--accent);min-width:64px;text-align:center}
+.rate b{display:block}
+.rate small{color:var(--muted);font-size:13px}
+
+/* contacts */
+.map-grid{display:grid;gap:16px;margin-top:18px}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);height:300px;background:var(--surface)}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.info{display:grid;gap:12px;align-content:start}
+.line{display:flex;gap:12px;align-items:flex-start}
+.line .ic{width:40px;height:40px;border-radius:12px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;flex:none;font-size:18px}
+.line small{display:block;color:var(--muted);font-size:13px}
+.line a{text-decoration:none;font-weight:600}
+.line em{font-style:normal;color:var(--muted);font-size:13px;display:block}
+.btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-grid .btn,.info>.btn{width:100%}
+
+footer{border-top:1px solid var(--line);padding:28px 0 100px;font-size:13px;color:var(--muted)}
+footer p+p{margin-top:6px}
+footer a{color:var(--text2)}
+.demo-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#0E0B09;border-top:1px solid var(--line);color:var(--text2);padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom))}
+.demo-bar .in{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.demo-bar p{font-size:12px;line-height:1.35}
+.demo-bar b{color:var(--text)}
+.demo-bar .btn{height:40px;font-size:14px;padding:0 14px}
+
+@media (min-width:760px){
+  :root{--gut:24px}
+  section{padding:68px 0}
+  nav{display:flex}
+  .hero{padding:44px 0 60px}
+  .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;gap:48px}
+  .hero-photo{aspect-ratio:4/5}
+  .cta{grid-template-columns:auto auto;justify-content:start}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .ba-grid{grid-template-columns:repeat(3,1fr)}
+  .rate-grid{grid-template-columns:repeat(2,1fr);max-width:720px}
+  .map-grid{grid-template-columns:1.4fr 1fr}
+  .map{height:380px}
+  .prices-wrap{max-width:760px}
+}
+@media (max-width:480px){.logo span{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><b>ОбувьСервис</b><span>ремонт и пошив обуви</span></a>
+    <nav>
+      <a href="#photo">По фото</a>
+      <a href="#prices">Цены</a>
+      <a href="#works">До и после</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="btn sm" href="tel:+375299142773">Позвонить</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Минск · ул. Берестянская 4</p>
+        <h1>Ремонт и пошив обуви в центре Минска. <em>Цена - сразу.</em></h1>
+        <p class="lead">Пришлите фото в Telegram, назовём цену и срок.</p>
+        <div class="chips">
+          <a class="chip" href="#reviews"><span class="st">★</span><b>5.0</b> Яндекс · 110 оценок</a>
+          <a class="chip" href="#reviews"><span class="st">★</span><b>4.6</b> Google · 48 отзывов</a>
+        </div>
+        <div class="cta">
+          <a class="btn" data-tg href="../bot/">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.3 1.8 11.8c-1-.3-1-1 .2-1.5L20.5 3.2c.9-.3 1.6.2 1.4 1.1z"/></svg>
+            Оценить по фото в Telegram
+          </a>
+          <a class="btn ghost" href="tel:+375299142773">Позвонить</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="../img/hero.jpg" alt="Мастерская по ремонту обуви (фото-пример)" width="1280" height="853">
+        <div class="ticket">
+          <div class="ic">📷</div>
+          <div><b>Фото → цена → «готово»</b><small>статус заказа приходит в Telegram</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="photo">
+    <div class="wrap">
+      <p class="eyebrow">Оценка по фото</p>
+      <h2>Не нужно ехать «просто спросить»</h2>
+      <ol class="steps">
+        <li><div><b>Выберите обувь и поломку</b><span>Бот сразу покажет вилку цены</span></div></li>
+        <li><div><b>Пришлите 1-3 фото</b><span>Мастер назовёт точную цену</span></div></li>
+        <li><div><b>Заберите по сигналу</b><span>Бот напишет «готово, можно забирать»</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap prices-wrap">
+      <div class="price-head">
+        <div>
+          <p class="eyebrow">Прайс</p>
+          <h2>Цены</h2>
+        </div>
+        <span class="badge">примерные, демо</span>
+      </div>
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <input id="q" type="search" placeholder="Например: набойки, молния, подошва" autocomplete="off" aria-label="Поиск по прайсу">
+      </label>
+      <div class="cats" id="cats"></div>
+      <div class="prices" id="priceList"><div class="empty">Загружаю прайс…</div></div>
+      <p class="note" id="priceNote"></p>
+      <div class="after-prices"><a class="btn" data-tg href="../bot/">Нет в списке? Оценить по фото</a></div>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="wrap">
+      <p class="eyebrow">До и после</p>
+      <h2>Что чиним чаще всего</h2>
+      <div class="ba-grid">
+        <figure class="ba"><div class="cmp" data-b="heel-broken.svg" data-a="heel-fixed.svg"></div><figcaption>Каблук<span>от 15 BYN</span></figcaption></figure>
+        <figure class="ba"><div class="cmp" data-b="sole-worn.svg" data-a="sole-new.svg"></div><figcaption>Подошва<span>от 15 BYN</span></figcaption></figure>
+        <figure class="ba"><div class="cmp" data-b="zipper-broken.svg" data-a="zipper-fixed.svg"></div><figcaption>Молния<span>от 10 BYN</span></figcaption></figure>
+      </div>
+      <p class="note">Иллюстрации-заглушки. Здесь будут фото ваших работ.</p>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <p class="eyebrow">Рейтинг</p>
+      <h2>Оценки клиентов</h2>
+      <div class="rate-grid">
+        <a class="rate" href="https://yandex.by/maps/?text=%D0%9E%D0%B1%D1%83%D0%B2%D1%8C%D0%A1%D0%B5%D1%80%D0%B2%D0%B8%D1%81+%D0%91%D0%B5%D1%80%D0%B5%D1%81%D1%82%D1%8F%D0%BD%D1%81%D0%BA%D0%B0%D1%8F+4+%D0%9C%D0%B8%D0%BD%D1%81%D0%BA" target="_blank" rel="noopener"><div class="num">5.0</div><div><b>Яндекс Карты</b><small>110 оценок · читать →</small></div></a>
+        <a class="rate" href="https://www.google.com/maps/search/?api=1&query=%D0%9E%D0%B1%D1%83%D0%B2%D1%8C%D0%A1%D0%B5%D1%80%D0%B2%D0%B8%D1%81+%D0%91%D0%B5%D1%80%D0%B5%D1%81%D1%82%D1%8F%D0%BD%D1%81%D0%BA%D0%B0%D1%8F+4+%D0%9C%D0%B8%D0%BD%D1%81%D0%BA" target="_blank" rel="noopener"><div class="num">4.6</div><div><b>Google Карты</b><small>48 отзывов · читать →</small></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="wrap">
+      <p class="eyebrow">Контакты</p>
+      <h2>Как нас найти</h2>
+      <div class="map-grid">
+        <div class="map">
+          <iframe title="Карта: Минск, ул. Берестянская 4" loading="lazy" allowfullscreen
+            src="https://yandex.by/map-widget/v1/?text=%D0%9C%D0%B8%D0%BD%D1%81%D0%BA%2C%20%D0%91%D0%B5%D1%80%D0%B5%D1%81%D1%82%D1%8F%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%204&amp;z=16"></iframe>
+        </div>
+        <div class="info">
+          <div class="line"><div class="ic">📍</div><div><small>Адрес</small>Минск, ул. Берестянская 4</div></div>
+          <div class="line"><div class="ic">🕘</div><div><small>Часы работы</small>Часы уточняются<em>примерные, уточняйте по телефону</em></div></div>
+          <div class="line"><div class="ic">📞</div><div><small>Телефон</small><a href="tel:+375299142773">+375 29 914-27-73</a></div></div>
+          <div class="line"><div class="ic">📷</div><div><small>Instagram</small><a href="https://instagram.com/obuv_service.minsk" target="_blank" rel="noopener">@obuv_service.minsk</a></div></div>
+          <a class="btn" data-tg href="../bot/">Оценить по фото в Telegram</a>
+          <div class="btn-grid">
+            <a class="btn ghost" href="https://yandex.by/maps/?text=%D0%9E%D0%B1%D1%83%D0%B2%D1%8C%D0%A1%D0%B5%D1%80%D0%B2%D0%B8%D1%81+%D0%91%D0%B5%D1%80%D0%B5%D1%81%D1%82%D1%8F%D0%BD%D1%81%D0%BA%D0%B0%D1%8F+4+%D0%9C%D0%B8%D0%BD%D1%81%D0%BA" target="_blank" rel="noopener">Яндекс Карты</a>
+            <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=%D0%9E%D0%B1%D1%83%D0%B2%D1%8C%D0%A1%D0%B5%D1%80%D0%B2%D0%B8%D1%81+%D0%91%D0%B5%D1%80%D0%B5%D1%81%D1%82%D1%8F%D0%BD%D1%81%D0%BA%D0%B0%D1%8F+4+%D0%9C%D0%B8%D0%BD%D1%81%D0%BA" target="_blank" rel="noopener">Google Карты</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Демо-концепт, не официальный сайт. Цены и часы примерные.</p>
+    <p>Дмитрий Гузерчук · <a href="https://guzerchuk.site">guzerchuk.site</a> · <a href="../img/CREDITS.txt">фото: Wikimedia Commons</a> · карта © Яндекс</p>
+  </div>
+</footer>
+
+<div class="demo-bar">
+  <div class="in">
+    <p><b>Демо-версия</b><br>демо-концепт, не официальный сайт</p>
+    <a class="btn" data-tg href="../bot/">Оценить по фото</a>
+  </div>
+</div>
+
+<script>
+// Пока бот не создан (заглушка BOT_USERNAME), кнопки ведут в веб-демо бота рядом.
+const isPlaceholder = BOT_USERNAME === "BOT_USERNAME";
+const tgUrl = isPlaceholder ? "../bot/" : "https://t.me/" + BOT_USERNAME;
+document.querySelectorAll("[data-tg]").forEach(a => { a.href = tgUrl; a.target = isPlaceholder ? "_top" : "_blank"; a.rel = "noopener"; });
+
+// Прайс: тот же файл, что у бота (bot/prices.json - копия)
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm = s => s.toLowerCase().replace(/ё/g, "е");
+const range = i => i.max == null ? "от " + i.min : i.max === i.min ? String(i.min) : i.min + "-" + i.max;
+let P = null, cat = "all";
+function hl(text, q){
+  if (!q) return esc(text);
+  const i = norm(text).indexOf(q);
+  return i < 0 ? esc(text) : esc(text.slice(0, i)) + "<mark>" + esc(text.slice(i, i + q.length)) + "</mark>" + esc(text.slice(i + q.length));
+}
+function draw(){
+  const q = norm(document.getElementById("q").value.trim());
+  const typeNames = id => P.shoe_types.filter(t => id.types.includes(t.id)).map(t => t.title).join(" ");
+  let html = "";
+  P.categories.forEach(c => {
+    if (cat !== "all" && cat !== c.id) return;
+    const items = P.items.filter(i => i.cat === c.id && (!q || norm(i.name + " " + c.title + " " + typeNames(i)).includes(q)));
+    if (!items.length) return;
+    html += '<div class="cat">' + esc(c.title) + "</div>" + items.map(i =>
+      '<div class="row"><b>' + hl(i.name, q) + "</b><small>" + esc(i.term) + '</small><span class="p">' + range(i) + " BYN</span></div>").join("");
+  });
+  document.getElementById("priceList").innerHTML = html || '<div class="empty">Ничего не нашли. Пришлите фото - мастер назовёт цену.</div>';
+}
+fetch("../data/prices.json").then(r => r.json()).then(d => {
+  P = d;
+  document.getElementById("priceNote").textContent = d.note;
+  const box = document.getElementById("cats");
+  [{id:"all", title:"Все"}].concat(d.categories).forEach(c => {
+    const b = document.createElement("button"); b.textContent = c.title; b.dataset.id = c.id;
+    if (c.id === cat) b.className = "on";
+    b.onclick = () => { cat = c.id; box.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); draw(); };
+    box.appendChild(b);
+  });
+  draw();
+}).catch(() => { document.getElementById("priceList").innerHTML = '<div class="empty">Прайс не загрузился. Позвоните: +375 29 914-27-73</div>'; });
+document.getElementById("q").addEventListener("input", () => { if (P) draw(); });
+
+// до/после: слайдер
+document.querySelectorAll(".cmp").forEach(w => {
+  w.innerHTML = '<img src="../img/' + w.dataset.a + '" alt="После"><img class="b" src="../img/' + w.dataset.b + '" alt="До"><span class="ln"></span>' +
+    '<span class="kn"><svg viewBox="0 0 20 20"><path d="M7 5L2 10l5 5M13 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+    '<span class="l lb">ДО</span><span class="l la">ПОСЛЕ</span><input type="range" min="0" max="100" value="50" aria-label="Сравнение до и после">';
+  const r = w.querySelector("input");
+  r.addEventListener("input", () => w.style.setProperty("--p", r.value + "%"));
+});
+</script>
+</body>
+</html>
